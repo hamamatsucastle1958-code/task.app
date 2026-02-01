@@ -1,0 +1,33 @@
+<!DOCTYPE html>  <!--HTMLバージョンを示す-->
+<html lang="ja"> <!--このページの言語は日本語-->
+
+<head>                          <!--ページの設定情報を置く場所-->
+    <meta charset="UTF-8">      <!--文字化けさせないための設定-->
+    <title>Task App</title>     <!--ブラウザのタブ名-->
+</head>                         <!--headの終わり-->
+
+<body style="font-family: Arial; margin: 40px;">   <!--文字のフォントと位置-->
+    <h1>今日のタスク</h1>                           <!--ページのタイトル-->
+
+    <form action="/add" method="post" style="margin-bottom: 20px;">  <!--/addに送る、データ送信方法 → 入力内容を/addにPOSTで送る、検索欄の下の余白-->
+        <input type="text" name="title" placeholder="タスク名">       <!--文字入力、Pythonで受け取るときの名前　51行目-->
+        <button type="submit">追加</button>                           <!--送信ボタン-->
+    </form>
+
+    {% if tasks|length == 0 %}    <!--tasks：pythonから渡されたリスト、|length：要素数、Jinja2-->
+        <p>タスクがありません</p>   <!--タスクがlengthで示した数値のときだけ表示-->
+    {% endif %}                   <!--if文の終わり-->
+
+    <ul>      <!--箇条書きリスト-->                                          
+        {% for task in tasks %}                         <!--タスクを1つずつ取り出し繰り返す　18行目のコードにより可能-->
+            <li style="margin-bottom: 10px;">           <!--1つのリスト項目、下に余白-->
+                {{ task["title"] }}                     <!--Pythonの値を画面に表示する-->
+                <form action="/delete/{{ task['id'] }}" method="post" style="display:inline;"> <!--削除用ボタン-->
+                    <button type="submit">削除</button> 
+                </form>
+            </li>
+        {% endfor %}                                    <!--for文の終わり--> 
+    </ul>
+
+</body>
+</html>
